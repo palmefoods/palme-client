@@ -15,7 +15,7 @@ const ProductShowcase = ({ limit }) => {
 
   const [selectedProduct, setSelectedProduct] = useState(null);
 
-  const { addToCart, decreaseQty, cartItems } = useCart();
+  const { addToCart, decreaseQty, removeFromCart, cartItems } = useCart();
 
   const getPrice = (p) => {
       if (!p.price) return 0;
@@ -156,9 +156,12 @@ const ProductShowcase = ({ limit }) => {
                         <div className="absolute inset-x-2 sm:inset-x-4 bottom-2 sm:bottom-4 translate-y-20 group-hover:translate-y-0 transition-transform duration-300 z-10 hidden sm:block">
                            {cartItem ? (
                                <div className="w-full bg-palmeGreen text-white font-bold py-2 rounded-xl shadow-lg flex items-center justify-between px-4">
-                                   <button onClick={() => decreaseQty(product._id)} className="p-1 hover:bg-green-800 rounded-full transition-colors">
-                                      {cartItem.qty === minRequired ? <Trash2 size={16} /> : <Minus size={16} />}
-                                   </button>
+                                   <button 
+                                    onClick={() => cartItem.qty <= minRequired ? removeFromCart(product._id) : decreaseQty(product._id)} 
+                                    className="p-1 hover:bg-green-800 rounded-full transition-colors"
+                                    >
+                                    {cartItem.qty <= minRequired ? <Trash2 size={16} /> : <Minus size={16} />}
+                                    </button>
                                    <span className="text-lg">{cartItem.qty}</span>
                                    <button onClick={() => addToCart(product)} className="p-1 hover:bg-green-800 rounded-full transition-colors">
                                       <Plus size={16} />
@@ -202,8 +205,11 @@ const ProductShowcase = ({ limit }) => {
                             <div className="mt-2 sm:hidden w-full">
                                 {cartItem ? (
                                     <div className="w-full bg-palmeGreen text-white font-bold py-1.5 rounded-lg flex items-center justify-between px-2">
-                                        <button onClick={() => decreaseQty(product._id)} className="p-1 hover:bg-green-800 rounded-full">
-                                            {cartItem.qty === minRequired ? <Trash2 size={14} /> : <Minus size={14} />}
+                                        <button 
+                                            onClick={() => cartItem.qty <= minRequired ? removeFromCart(product._id) : decreaseQty(product._id)} 
+                                            className="p-1 hover:bg-green-800 rounded-full"
+                                        >
+                                            {cartItem.qty <= minRequired ? <Trash2 size={14} /> : <Minus size={14} />}
                                         </button>
                                         <span className="text-sm">{cartItem.qty}</span>
                                         <button onClick={() => addToCart(product)} className="p-1 hover:bg-green-800 rounded-full">

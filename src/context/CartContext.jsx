@@ -45,18 +45,17 @@ export const CartProvider = ({ children }) => {
     });
   };
 
-  const decreaseQty = (id) => {
+const decreaseQty = (id) => {
     setCartItems(prev => {
         const existing = prev.find(item => item._id === id);
+        if (!existing) return prev;
+
         const minRequired = existing.isBulkSupply ? (existing.bulkMinQty || 1) : 1;
 
-        if (existing.isBulkSupply && existing.qty <= minRequired) {
-            return prev; 
-        }
-
-        if (existing.qty === 1) {
+        if (existing.qty <= minRequired || existing.qty === 1) {
             return prev.filter(item => item._id !== id); 
         }
+
         return prev.map(item => 
             item._id === id ? { ...item, qty: item.qty - 1 } : item
         );
